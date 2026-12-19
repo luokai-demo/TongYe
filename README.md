@@ -28,7 +28,7 @@
 
 构建脚本会下载锁定依赖、编译着色器、执行检查并生成开发安装包。首次构建在本机 `.local/` 中生成独立开发签名，后续构建复用该身份。构建输出、运行数据及本地签名均被 Git 忽略。
 
-普通用户请从维护者的 GitHub Releases 下载 `TongYe-0.1.9-windows-x64-setup.exe`，按[中文安装说明](docs/installation.md)操作，无需准备开发环境。开发者生成的本地发布材料位于被 Git 忽略的 `dist/`，安装包通过 GitHub Releases 单独分发。
+普通用户请从 [GitHub Releases](https://github.com/luokai-demo/TongYe/releases) 下载 `TongYe-0.1.9-windows-x64-setup.exe`，按[中文安装说明](docs/installation.md)操作，无需准备开发环境。开发者生成的本地发布材料位于被 Git 忽略的 `dist/`，安装包通过 GitHub Releases 单独分发。
 
 运行数据默认保存在程序旁的 `data/`，开发预览使用 `build/data/`。测试现有安装之外的流程时，可显式指定独立资料目录。
 
@@ -54,6 +54,7 @@
 - [测试方法与已知限制](docs/testing.md)
 - [版本变化](CHANGELOG.md)
 - [贡献说明](CONTRIBUTING.md)
+- [安全、隐私与漏洞报告](SECURITY.md)
 - [依赖与资源授权说明](THIRD_PARTY.md)
 
 ## 项目状态

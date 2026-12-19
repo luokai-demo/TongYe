@@ -8,7 +8,7 @@
 
 ## 下载与校验
 
-从维护者的 GitHub Releases 下载 `TongYe-0.1.9-windows-x64-setup.exe`，同时下载 `SHA256SUMS.txt`。请以维护者实际发布的页面为准，并保留随包提供的许可证及第三方声明材料。
+从 [GitHub Releases](https://github.com/luokai-demo/TongYe/releases) 下载 `TongYe-0.1.9-windows-x64-setup.exe`，同时下载 `SHA256SUMS.txt`。请以维护者实际发布的页面为准，并保留随包提供的许可证及第三方声明材料。
 
 ```powershell
 Get-FileHash .\TongYe-0.1.9-windows-x64-setup.exe -Algorithm SHA256

@@ -17,6 +17,13 @@
 *.pem
 *.pfx
 *.p12
+*.pkcs8
+*.p8
+*.jks
+*.keystore
+/.secrets/
+/secrets/
+/credentials/
 .env
 .env.*
 !.env.example
@@ -27,8 +34,27 @@
 *.sqlite-*
 *.db
 *.db-*
+*.sqlite3
+*.sqlite3-*
+*.db3
 *.log
 *.tmp
+*.bak
+*.dmp
+*.dump
+*.etl
+*.har
+/backups/
+/diagnostics/
+/recordings/
+
+# Release binaries are distributed through GitHub Releases
+*.exe
+*.dll
+*.pdb
+*.msi
+*.msix
+*.appx
 
 # Editors and operating systems
 /.vs/
