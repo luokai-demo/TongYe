@@ -6,7 +6,7 @@ Rust 依赖的准确版本、来源及摘要见 [Cargo.lock](Cargo.lock)，直�
 
 `shaders/compile.ps1` 从开发者的 Cargo 缓存读取 GPUI D3D11 着色器，并在构建目录中应用 `shaders/corners.hlsl` 的扩展。分发生成的程序时，需要核对 GPUI 及相关依赖的许可和声明要求。
 
-`assets/` 中保留同页的 SVG 图标、ICO 与 Windows 资源脚本，供程序构建使用。本次未引入新的字体、图库、截图或外部媒体。原项目未附完整的第三方许可清单，也没有单独提供品牌素材授权声明。
+`assets/` 中的 SVG 图标、ICO 与 Windows 资源脚本用于程序构建。界面截图位于 `docs/screenshots/`。
 
 项目自身采用 Apache-2.0。发布脚本根据锁定依赖的 Cargo metadata 汇集许可证、版权声明、README、清单及依赖列表，随发行材料提供 `TongYe-<版本>-third-party.zip`。该范围包含构建、测试及部分条件依赖，可能多于最终安装包实际链接的内容。
 

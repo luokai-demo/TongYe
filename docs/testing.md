@@ -26,11 +26,7 @@ python tests/performance.py build --render --presentmon <PresentMon.exe路径>
 
 性能脚本生成一万条任务等模拟负载，测试连续操作、查询、移动、窗口悬停及资源用量。PresentMon 需自行安装，仅用于可选帧与 GPU 采样。保持显示设置一致，避免在测量期间操作测试窗口。具体开关以脚本为准。
 
-## 已有证据与本次验证
-
-0.1.9 来源版本的历史记录包含格式检查、严格 Clippy、常规 Rust 测试、两个签名专项测试、桌面 stdio 回归和三节点 TCP/TLS 回环。部分工具通过真实 stdio 验证，其余部分通过直接调用业务逻辑测试。历史性能测量包含一万条任务及短时间窗口资源采样。
-
-私人验收截图、录像、模拟数据库和原始测量文件未纳入公开源码目录。业务源码、资源和锁文件沿用 0.1.9，本次新增实际发行安装包的隔离安装及卸载回归测试，不修改应用业务行为。
+## 验证结果
 
 本次使用 Rust 1.100.1、Visual Studio 2026、MSVC 14.50.35717 和 Windows SDK 10.0.26100.0，在 Windows x64 完成以下验证。
 
@@ -45,7 +41,7 @@ python tests/performance.py build --render --presentmon <PresentMon.exe路径>
 | 实际正式安装包回归 | 签名、文件内容、固定桥接入口、隔离安装、卸载及资料保留通过 |
 | 正式构建桌面 stdio 回归 | 271 次请求通过，87 项工具完成未知字段拒绝检查，75 项工具具有成功响应 |
 | 脚本与文档 | PowerShell 语法、Python AST、Markdown 本地链接检查通过 |
-| 长期运行 | 维护者确认日常长期运行正常，本轮未重复执行长时间驻留测试 |
+| 长期运行 | 维护者确认日常长期运行正常 |
 | 实体多机联机 | 尚未测试，已有回环与底层测试不能替代实机联机验收 |
 
 桌面 stdio 回归没有覆盖成功路径的工具为 `logs.open_directory`、`workspace.open_directory`、`team.invitation`、`team.invite`、`team.join`、`team.leave`、`team.retry_cleanup`、`team.revoke`、`team.rotate_key`、`updates.acknowledge`、`updates.fetch` 和 `updates.install`。团队与更新的部分底层行为由 Rust 测试覆盖，不能据此视为这些工具的端到端验收。

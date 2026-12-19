@@ -5,12 +5,12 @@
 在 Windows x64 上安装以下工具。
 
 1. Git。
-2. Rustup 和 `x86_64-pc-windows-msvc` 工具链。项目记录的原构建版本为 Rust 1.100.1，已在 `rust-toolchain.toml` 中固定，并声明 rustfmt、Clippy 及目标平台。首次使用时 Rustup 可能需要下载对应组件。
-3. Visual Studio 或 Build Tools，选择 C++ 桌面开发工作负载和 x64 MSVC 工具。本次使用 Visual Studio 2026 与 MSVC 14.50.35717 构建，原开发记录使用 MSVC v143 14.44.35207。
-4. Windows SDK，原版本为 10.0.26100.0。需要头文件、x64 库、资源编译器 `rc.exe` 和着色器编译器 `fxc.exe`。
+2. Rustup 和 `x86_64-pc-windows-msvc` 工具链。项目在 `rust-toolchain.toml` 中固定 Rust 1.100.1，并声明 rustfmt、Clippy 及目标平台。首次使用时 Rustup 可能需要下载对应组件。
+3. Visual Studio 或 Build Tools，选择 C++ 桌面开发工作负载和 x64 MSVC 工具。当前构建使用 Visual Studio 2026 与 MSVC 14.50.35717。
+4. Windows SDK 10.0.26100.0。需要头文件、x64 库、资源编译器 `rc.exe` 和着色器编译器 `fxc.exe`。
 5. Windows PowerShell 5.1 或 PowerShell 7。Python 3 用于可选的桌面及性能回归。
 
-项目依赖通过 `Cargo.lock` 固定。构建脚本支持系统安装的工具，无需原私人开发环境目录，不修改持久化系统环境变量。
+项目依赖通过 `Cargo.lock` 固定。构建脚本支持系统安装的工具，不修改持久化系统环境变量。
 
 建议从 x64 Native Tools 或 Developer PowerShell 启动。脚本也会通过 `vswhere` 尝试寻找带 C++ 工具的 Visual Studio。未注册的安装可以显式传入目录。
 
@@ -46,7 +46,7 @@
 
 ## 签名身份
 
-未指定 `-SigningKey` 时，脚本通过 `TongyePack keygen` 生成 `.local/dev-signing.pk8`。它只属于当前开发者，脚本不会复制历史发行密钥。保留该文件可保持本机开发包的签名身份。删除后重建会获得不同身份。
+未指定 `-SigningKey` 时，脚本通过 `TongyePack keygen` 生成 `.local/dev-signing.pk8`。保留该文件可保持本机开发包的签名身份。删除后重建会获得不同身份。
 
 正式打包时，由维护者自行保管发行私钥并传入路径。
 
@@ -60,9 +60,9 @@
 
 同一安装的更新要求签名身份相同且版本更高。新开发签名不能直接覆盖使用其他签名的已有安装。测试新身份应选独立目录。项目签名不等同于 Windows Authenticode，当前流程不提供 Windows 代码签名。
 
-## 本次整理的验证范围
+## 构建验证
 
-实际构建与测试结果统一记录在[测试说明](testing.md)，避免多处重复维护验收结论。
+实际构建与测试结果见[测试说明](testing.md)。
 
 ## 生成公开发行材料
 

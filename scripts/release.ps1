@@ -22,9 +22,7 @@ foreach ($name in 'LICENSE', 'NOTICE') {
     Copy-Item -LiteralPath (Join-Path $root $name) -Destination $destination
 }
 foreach ($document in @(
-    @('docs\installation.md', '安装与使用.md'),
-    @("docs\release-$version.md", '发布说明.md'),
-    @('docs\testing.md', '验证说明.md'),
+    @('docs\installation.md', 'TongYe-installation.zh-CN.md'),
     @('THIRD_PARTY.md', 'THIRD_PARTY.md')
 )) {
     $content = [IO.File]::ReadAllText((Join-Path $root $document[0]))
@@ -44,7 +42,7 @@ Remove-Item -LiteralPath $thirdParty -Recurse -Force
 $pack = Join-Path $root 'build\TongyePack.exe'
 $public = & $pack public $key
 if ($LASTEXITCODE -or !$public) { throw '读取发行公钥失败。' }
-[IO.File]::WriteAllText((Join-Path $destination '发行公钥.txt'), ($public -join '').Trim() + "`n", [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText((Join-Path $destination 'TongYe-release-public-key.txt'), ($public -join '').Trim() + "`n", [Text.UTF8Encoding]::new($false))
 $lines = Get-ChildItem -LiteralPath $destination -Recurse -File | Sort-Object FullName | ForEach-Object {
     $relative = $_.FullName.Substring($destination.Length + 1).Replace('\', '/')
     '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $relative

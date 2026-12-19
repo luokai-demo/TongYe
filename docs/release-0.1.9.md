@@ -1,79 +1,53 @@
 # 同页 0.1.9
 
-同页是一款 Windows 本地任务管理软件，用看板和列表整理待办，将正文、清单、讨论和附件放在同一项任务中。本次发布 0.1.9 的公开源码与 Windows x64 正式安装包，源码采用 Apache-2.0 许可证。
+同页是一款 Windows 本地任务管理软件，支持看板、列表、任务正文、清单、讨论、附件、表格导入、备份和 MCP 自动化。源码采用 Apache-2.0 许可证。
 
-## 主要功能
+## 本版更新
 
-- 看板、列表和自定义任务状态，支持排序、标签、截止日期、清单与讨论。
-- 任务附件、图片预览、历史版本和外部编辑副本。
-- XLSX、CSV、TSV 表格导入，提供字段映射、预览和重复项检查。
-- 个人空间、备份恢复、活动记录及回收站。
-- 托盘、全局快捷键、贴边灵动岛，以及浅色与深色主题。
-- 87 项 MCP 自动化工具，与桌面程序共用业务入口。
-- 已实现局域网邀请、离线合并及附件同步，实体多机联机尚未测试。
+- 优化表格导入步骤、字段映射、预览和底部操作。
+- 优化映射样例读取，按需收集所选列。
+- 改善灵动岛快捷键录入，发生冲突时保留原设置。
+- 开源发布，提供中文说明与真实界面截图。
 
-## 真实界面
+## 软件界面
 
-以下为 0.1.9 在 Windows 上运行的真实窗口截图，使用独立演示资料。
+以下为使用演示资料的 Windows 真实窗口截图。
 
 ### 浅色看板
 
-按任务状态组织工作，在卡片上查看标签、清单进度与讨论数量。
+按状态查看任务，并显示标签、清单进度和讨论数量。
 
 ![同页浅色看板](https://raw.githubusercontent.com/luokai-demo/TongYe/v0.1.9/docs/screenshots/board-light.png)
 
 ### 任务详情
 
-在同一个详情面板中整理正文、属性、附件、清单和讨论。
+集中编辑正文、属性、附件、清单和讨论。
 
 ![同页任务详情](https://raw.githubusercontent.com/luokai-demo/TongYe/v0.1.9/docs/screenshots/task-detail.png)
 
 ## 下载安装
 
-1. 在本页附件中下载 **`TongYe-0.1.9-windows-x64-setup.exe`**。
-2. 使用 Windows 10 22H2 或 Windows 11 x64，并确保有可用的 Direct3D 11 图形环境。
-3. 如系统缺少运行库，先安装微软官方的 [Visual C++ x64 运行库](https://aka.ms/vc14/vc_redist.x64.exe)。安装包未内置该运行库。
-4. 运行安装包并确认目录。默认安装到当前用户的 `%LOCALAPPDATA%\TongyeRust`，通常无需管理员权限。
-5. 通过开始菜单中的“同页 Rust”启动软件。
+1. 下载 **[Windows x64 安装包](https://github.com/luokai-demo/TongYe/releases/download/v0.1.9/TongYe-0.1.9-windows-x64-setup.exe)**。
+2. 使用 Windows 10 22H2 或 Windows 11 x64，并确保已安装微软 [Visual C++ x64 运行库](https://aka.ms/vc14/vc_redist.x64.exe)。
+3. 运行安装包并确认目录，完成后从开始菜单中的“同页 Rust”启动。
 
-普通用户无需安装 Rust、Visual Studio、Java、.NET 或 Python。完整步骤见[中文安装说明](https://github.com/luokai-demo/TongYe/blob/v0.1.9/docs/installation.md)。
+校验、备份、升级和卸载步骤见[中文安装说明](https://github.com/luokai-demo/TongYe/blob/v0.1.9/docs/installation.md)。
 
-## 0.1.9 的变化
+## 使用提醒
 
-- 整理表格导入步骤、字段映射、预览数据和底部操作。
-- 优化映射样例读取，按需收集所选列。
-- 调整灵动岛快捷键录入监听，发生冲突时保留原设置。
-- 整理公开源码、中文说明、真实界面截图及正式发行材料。
+- 资料保存在安装目录的 `data/`，卸载会保留资料，重要内容请定期备份。
+- 当前没有 Windows Authenticode 代码签名，系统可能提示未知发布者。请核对下载来源与文件摘要。
+- 日常长期运行正常，**实体多机联机尚未测试**。构建、测试结果及其他待验收项目见[测试说明](https://github.com/luokai-demo/TongYe/blob/v0.1.9/docs/testing.md)。
 
-## 升级与资料提醒
+## 下载文件
 
-- 安装版资料保存在安装目录的 `data/`，卸载保留用户资料。重要资料请定期通过应用内功能备份。
-- 公开版使用独立的正式 Ed25519 发行身份。旧私人版或开发版请先备份，再选择独立目录安装，不能直接覆盖更新。
-- 当前版本仍为 0.1.9。同一安装的后续更新需要相同发行身份和更高版本号。
-- 本版不会自动迁移早期 Qt 版资料。
+| 文件 | 用途 |
+| --- | --- |
+| `TongYe-0.1.9-windows-x64-setup.exe` | Windows x64 正式安装包 |
+| `TongYe-installation.zh-CN.md` | 中文安装、备份、升级和卸载说明 |
+| `TongYe-0.1.9-third-party.zip` | 第三方许可证、声明及对应源码 |
+| `SHA256SUMS.txt` | 文件摘要校验清单 |
+| `TongYe-release-public-key.txt` | 发行签名公钥 |
+| `LICENSE`、`NOTICE`、`THIRD_PARTY.md` | 项目授权与第三方说明 |
 
-## 签名与系统提示
-
-安装包已完成同页内部的正式发行签名，用于校验安装内容与更新身份。私钥不随源码和安装包分发。
-
-当前未配置 Windows Authenticode 代码签名，系统可能显示未知发布者或 SmartScreen 提醒。请从本仓库下载，并核对 `SHA256SUMS.txt` 中的文件摘要，不建议关闭系统安全保护。
-
-## 验证状态与已知限制
-
-- 维护者已确认日常长期运行正常。
-- 已完成真实 Release 构建、格式检查、严格 Clippy、63 项常规 Rust 测试、2 项开发签名专项及实际正式安装包回归。
-- 桌面与 MCP 回归完成 271 次请求，75 项工具具有成功响应。
-- **实体多机联机尚未测试**。混合 DPI、多屏切换、真实中文输入法、休眠恢复和干净系统完整安装体验仍需补充验收。
-
-详细记录见[测试说明](https://github.com/luokai-demo/TongYe/blob/v0.1.9/docs/testing.md)。请先备份重要资料，再按自己的设备和使用场景体验。
-
-## 附件说明
-
-- `TongYe-0.1.9-windows-x64-setup.exe` 为 Windows x64 正式安装包。
-- `安装与使用.md` 为中文安装、校验、备份、升级与卸载说明。
-- `发布说明.md` 为本说明的随包副本，截图通过仓库中的公开图片加载。
-- `验证说明.md` 列出实际验证结果和待验收范围。
-- `TongYe-0.1.9-third-party.zip` 包含 525 个依赖条目的许可证、声明材料和 MPL 依赖对应源码，分发时应与安装包一起提供。
-- `SHA256SUMS.txt` 用于检查附件文件的一致性。
-- `发行公钥.txt` 为项目内部发行签名的公钥，不包含私钥。
-- `LICENSE`、`NOTICE` 与 `THIRD_PARTY.md` 提供项目授权及第三方说明。
+源码可通过下方的源码附件获取。分发安装包时，请同时保留许可证和第三方声明材料。
