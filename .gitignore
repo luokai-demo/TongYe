@@ -1,0 +1,47 @@
+# Build outputs and local development files
+/target/
+/build/
+/.local/
+/.preview/
+/Rust-GPUI/
+/.tools/
+/.cargo/
+/.rustup/
+/msvc/
+/sdk/
+
+# Signing keys and credentials must stay outside Git
+/.release-keys/
+*.pk8
+*.key
+*.pem
+*.pfx
+*.p12
+.env
+.env.*
+!.env.example
+
+# Application data and diagnostics
+/data/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.tmp
+
+# Editors and operating systems
+/.vs/
+/.idea/
+/.vscode/
+__pycache__/
+.ruff_cache/
+.cache/
+*.py[cod]
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Local release staging
+/dist/
