@@ -45,6 +45,8 @@ python tests/performance.py build --render --presentmon <PresentMon.exe路径>
 | 实际正式安装包回归 | 签名、文件内容、固定桥接入口、隔离安装、卸载及资料保留通过 |
 | 正式构建桌面 stdio 回归 | 271 次请求通过，87 项工具完成未知字段拒绝检查，75 项工具具有成功响应 |
 | 脚本与文档 | PowerShell 语法、Python AST、Markdown 本地链接检查通过 |
+| 长期运行 | 维护者确认日常长期运行正常，本轮未重复执行长时间驻留测试 |
+| 实体多机联机 | 尚未测试，已有回环与底层测试不能替代实机联机验收 |
 
 桌面 stdio 回归没有覆盖成功路径的工具为 `logs.open_directory`、`workspace.open_directory`、`team.invitation`、`team.invite`、`team.join`、`team.leave`、`team.retry_cleanup`、`team.revoke`、`team.rotate_key`、`updates.acknowledge`、`updates.fetch` 和 `updates.install`。团队与更新的部分底层行为由 Rust 测试覆盖，不能据此视为这些工具的端到端验收。
 
@@ -55,7 +57,7 @@ python tests/performance.py build --render --presentmon <PresentMon.exe路径>
 - 干净 Windows 上的新安装、系统登记、开机启动、升级和卸载。
 - 真实中文输入法组词、不同缩放比例、混合 DPI 多屏及屏幕断开恢复。
 - 实体多机、真实防火墙策略、网络分区、控制消息与批量传输争用。
-- 休眠恢复、整夜驻留和资源长期趋势。
+- 休眠恢复和资源长期趋势的量化采样。
 - 87 个 MCP 工具的全部成功路径，以及更多异常与并发组合。
 - 低占用目标和全面性能对比，已有短时数据不足以认定整体 CPU 或内存全面下降。
 
